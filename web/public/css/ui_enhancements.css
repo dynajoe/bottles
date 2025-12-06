@@ -1,0 +1,393 @@
+/* UI Enhancements for Bottles Game */
+
+.ui-panel {
+   position: fixed;
+   background: rgba(0, 0, 0, 0.85);
+   border: 2px solid #333;
+   border-radius: 5px;
+   padding: 10px;
+   color: #fff;
+   font-family: 'Courier New', monospace;
+   font-size: 12px;
+   z-index: 1000;
+   max-height: 90vh;
+   overflow-y: auto;
+}
+
+.ui-panel h3 {
+   margin: 0 0 10px 0;
+   padding-bottom: 5px;
+   border-bottom: 1px solid #555;
+   color: #0f0;
+   font-size: 14px;
+}
+
+.ui-panel h4 {
+   margin: 5px 0;
+   color: #0af;
+   font-size: 12px;
+}
+
+/* Statistics Panel */
+#stats-panel {
+   top: 10px;
+   right: 10px;
+   width: 280px;
+}
+
+.bot-stat-card {
+   background: rgba(20, 20, 20, 0.9);
+   border: 1px solid #444;
+   border-radius: 3px;
+   padding: 8px;
+   margin-bottom: 8px;
+}
+
+.stat-row {
+   display: flex;
+   align-items: center;
+   margin: 4px 0;
+   font-size: 11px;
+}
+
+.stat-row .label {
+   flex: 0 0 80px;
+   color: #aaa;
+}
+
+.stat-row .value {
+   flex: 0 0 50px;
+   text-align: right;
+   color: #fff;
+   font-weight: bold;
+}
+
+.progress-bar {
+   flex: 1;
+   height: 12px;
+   background: rgba(50, 50, 50, 0.8);
+   border: 1px solid #666;
+   border-radius: 2px;
+   margin: 0 5px;
+   overflow: hidden;
+}
+
+.progress-fill {
+   height: 100%;
+   transition: width 0.3s ease;
+}
+
+.progress-fill.health {
+   background: linear-gradient(90deg, #f00, #0f0);
+}
+
+.progress-fill.energy {
+   background: linear-gradient(90deg, #00f, #0ff);
+}
+
+.timeout-count {
+   color: #f00;
+   font-weight: bold;
+}
+
+/* Debug Panel */
+#debug-panel {
+   top: 10px;
+   right: 310px;
+   width: 180px;
+}
+
+#debug-panel button {
+   width: 100%;
+   margin: 3px 0;
+   padding: 5px;
+   background: #333;
+   color: #0f0;
+   border: 1px solid #555;
+   border-radius: 3px;
+   cursor: pointer;
+   font-family: 'Courier New', monospace;
+}
+
+#debug-panel button:hover:not(:disabled) {
+   background: #444;
+}
+
+#debug-panel button:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+}
+
+#debug-panel label {
+   cursor: pointer;
+   user-select: none;
+}
+
+/* Minimap Panel */
+#minimap-panel {
+   bottom: 10px;
+   right: 10px;
+   width: 180px;
+}
+
+#minimap {
+   border: 1px solid #555;
+   background: #000;
+   display: block;
+}
+
+/* Match History Panel */
+#history-panel {
+   bottom: 10px;
+   right: 210px;
+   width: 280px;
+   max-height: 300px;
+}
+
+.history-item {
+   background: rgba(20, 20, 20, 0.9);
+   border: 1px solid #444;
+   padding: 5px;
+   margin-bottom: 5px;
+   font-size: 10px;
+   border-radius: 2px;
+}
+
+.history-item div {
+   margin: 2px 0;
+}
+
+#btn-clear-history {
+   width: 100%;
+   padding: 5px;
+   background: #800;
+   color: #fff;
+   border: 1px solid #a00;
+   border-radius: 3px;
+   cursor: pointer;
+   font-family: 'Courier New', monospace;
+   margin-top: 5px;
+}
+
+#btn-clear-history:hover {
+   background: #a00;
+}
+
+/* Tournament Panel */
+#tournament-panel {
+   top: 10px;
+   left: 10px;
+   width: 250px;
+}
+
+#tournament-panel input[type="number"] {
+   width: 60px;
+   padding: 3px;
+   background: #222;
+   color: #fff;
+   border: 1px solid #555;
+   border-radius: 2px;
+   font-family: 'Courier New', monospace;
+}
+
+#btn-start-tournament {
+   width: 100%;
+   padding: 5px;
+   background: #080;
+   color: #fff;
+   border: 1px solid #0a0;
+   border-radius: 3px;
+   cursor: pointer;
+   font-family: 'Courier New', monospace;
+   margin-top: 5px;
+}
+
+#btn-start-tournament:hover {
+   background: #0a0;
+}
+
+.tournament-scores {
+   margin-top: 10px;
+   padding: 5px;
+   background: rgba(20, 20, 20, 0.9);
+   border-radius: 2px;
+}
+
+.tournament-final {
+   margin: 10px 0;
+   padding-left: 20px;
+}
+
+.tournament-final li {
+   padding: 3px 0;
+   color: #0f0;
+}
+
+/* Error Panel */
+#error-panel {
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   width: 400px;
+   max-height: 400px;
+   background: rgba(100, 0, 0, 0.95);
+   border-color: #f00;
+}
+
+#error-panel h3 {
+   color: #fff;
+}
+
+.error-item {
+   background: rgba(0, 0, 0, 0.5);
+   border: 1px solid #800;
+   padding: 8px;
+   margin-bottom: 5px;
+   border-radius: 2px;
+   font-size: 11px;
+}
+
+.error-item strong {
+   color: #f00;
+}
+
+/* Winner Overlay */
+#winner-overlay {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgba(0, 0, 0, 0.8);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   z-index: 10000;
+}
+
+.winner-content {
+   background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+   border: 3px solid #0f0;
+   border-radius: 10px;
+   padding: 40px;
+   text-align: center;
+   color: #fff;
+   font-family: 'Courier New', monospace;
+   box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.winner-content h1 {
+   margin: 0 0 20px 0;
+   color: #0f0;
+   font-size: 36px;
+   text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+}
+
+.winner-content h2 {
+   margin: 0 0 20px 0;
+   color: #fff;
+   font-size: 28px;
+}
+
+.winner-content p {
+   margin: 10px 0;
+   font-size: 16px;
+   color: #aaa;
+}
+
+.winner-content button {
+   margin-top: 20px;
+   padding: 10px 30px;
+   background: #0f0;
+   color: #000;
+   border: none;
+   border-radius: 5px;
+   font-size: 16px;
+   font-weight: bold;
+   cursor: pointer;
+   font-family: 'Courier New', monospace;
+}
+
+.winner-content button:hover {
+   background: #0c0;
+}
+
+/* Bot timeout flash animation */
+@keyframes timeout-flash {
+   0%, 100% { opacity: 1; }
+   50% { opacity: 0.3; }
+}
+
+.bot-timeout-flash {
+   animation: timeout-flash 0.5s ease-in-out 3;
+}
+
+/* Damage effect animation */
+@keyframes damage-shake {
+   0%, 100% { transform: translate(0, 0); }
+   10%, 30%, 50%, 70%, 90% { transform: translate(-2px, 2px); }
+   20%, 40%, 60%, 80% { transform: translate(2px, -2px); }
+}
+
+.bot-damage-shake {
+   animation: damage-shake 0.5s ease-in-out;
+}
+
+/* Explosion effect */
+.explosion-effect {
+   position: absolute;
+   width: 40px;
+   height: 40px;
+   border-radius: 50%;
+   background: radial-gradient(circle, #ff0, #f00);
+   opacity: 0;
+   pointer-events: none;
+   z-index: 999;
+}
+
+@keyframes explosion {
+   0% {
+      transform: scale(0.1);
+      opacity: 1;
+   }
+   50% {
+      transform: scale(1.5);
+      opacity: 0.8;
+   }
+   100% {
+      transform: scale(2);
+      opacity: 0;
+   }
+}
+
+.explosion-effect.active {
+   animation: explosion 0.5s ease-out;
+}
+
+/* Radar cone visualization */
+.radar-cone {
+   fill: rgba(0, 255, 0, 0.1);
+   stroke: rgba(0, 255, 0, 0.3);
+   stroke-width: 1;
+}
+
+/* Hide utility */
+.hide {
+   display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+   .ui-panel {
+      font-size: 10px;
+   }
+
+   #stats-panel,
+   #debug-panel,
+   #minimap-panel,
+   #history-panel,
+   #tournament-panel {
+      width: auto;
+      max-width: 200px;
+   }
+}

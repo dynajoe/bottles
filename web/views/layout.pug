@@ -1,7 +1,9 @@
-doctype 5
+doctype html
 html(lang="en")
    head
       title= title
+      meta(charset="utf-8")
+      meta(name="viewport" content="width=device-width, initial-scale=1.0")
       script(src="/js/lib/jquery.js")
       script(src="/js/lib/pixi.js")
       script(src="/js/lib/codemirror.js")
@@ -12,7 +14,9 @@ html(lang="en")
       script(src="/js/logger.js")
       script(src="/js/viewer.js")
       script(src="/js/entity_view.js")
+      script(src="/js/ui_manager.js")
       script(src="/js/main.js")
+      link(rel="stylesheet" href="/css/ui_enhancements.css")
       != css('main')
       != css('codemirror')
       != css('cm-ambiance-theme')

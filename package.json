@@ -1,31 +1,36 @@
 {
   "name": "bottles",
-  "version": "0.0.1",
-  "description": "Bottles",
+  "version": "0.1.0",
+  "description": "Bottles - A bot battle arena game",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "test": "grunt test"
+    "test": "mocha test/**/*.test.js",
+    "start": "node server.js",
+    "dev": "node server.js",
+    "lint": "eslint ."
   },
   "repository": "https://github.com/joeandaverde/bottles",
   "author": "Joe Andaverde",
   "license": "MIT",
   "devDependencies": {
-    "mocha": "~1.12.0",
-    "grunt-simple-mocha": "~0.4.0",
-    "grunt-contrib-watch": "~0.4.4",
-    "grunt": "~0.4.1",
-    "grunt-contrib-jshint": "~0.6.0",
-    "grunt-cafe-mocha": "~0.1.8",
-    "should": "~1.2.2"
+    "mocha": "^10.7.3",
+    "chai": "^5.1.1",
+    "eslint": "^9.15.0",
+    "should": "^13.2.3"
   },
   "dependencies": {
-    "express": "~3.3.4",
-    "jade": "~0.33.0",
-    "stylus": "~0.33.1",
-    "connect-assets": "~2.5.0",
-    "socket.io": "~0.9.16",
-    "underscore": "~1.5.1",
-    "cookie": "~0.1.0",
-    "async": "~0.2.9"
+    "express": "^4.21.1",
+    "pug": "^3.0.3",
+    "stylus": "^0.63.0",
+    "socket.io": "^4.8.1",
+    "underscore": "^1.13.7",
+    "cookie": "^0.7.2",
+    "async": "^3.2.6",
+    "express-session": "^1.18.1",
+    "cookie-parser": "^1.4.7",
+    "body-parser": "^1.20.3"
   }
 }

@@ -9,12 +9,12 @@ $(document).ready(function () {
       matchBrackets: true,
       continueComments: "Enter",
       theme: 'ambiance',
-      extraKeys: {"Ctrl-Q": "toggleComment"}, 
+      extraKeys: {"Ctrl-Q": "toggleComment"},
       tabSize: 3,
       lineWrapping: true
    });
 
-   var socket = io.connect('/');
+   var socket = io();
    var game_viewer = new GameViewer();
 
    $('#viewer').append(game_viewer.view);
@@ -22,16 +22,20 @@ $(document).ready(function () {
    var is_started = false;
    var brain = new KeyboardBrain();
    var entity_viewer = new EntityViewer(game_viewer);
+   var ui_manager = new UIManager(game_viewer, socket);
 
    socket.on('start', function (data) {
       game_viewer.clear();
       entity_viewer = new EntityViewer(game_viewer);
       entity_viewer.set_data(data);
       $('#viewer-overlay').addClass('hide');
+      $('#match-status').text('Running');
+      ui_manager.update_stats(data);
    });
 
    socket.on('end', function (data) {
       console.log(data);
+      ui_manager.on_match_end(data);
    });
 
    socket.on('brain_tick', function (sensors) {
@@ -42,6 +46,29 @@ $(document).ready(function () {
 
    socket.on('tick', function (data) {
       entity_viewer.set_data(data);
+      ui_manager.update_stats(data);
+   });
+
+   socket.on('brain_timeout', function (ticks) {
+      console.log('Bot timed out at tick', ticks);
+      entity_viewer.show_timeout_effect(brain.name);
+   });
+
+   socket.on('bot_hit', function (bot) {
+      console.log('Bot hit:', bot.name);
+   });
+
+   socket.on('tournament_update', function (data) {
+      ui_manager.on_tournament_update(data);
+   });
+
+   socket.on('tournament_complete', function (data) {
+      ui_manager.on_tournament_complete(data);
+   });
+
+   // Connect radar cone toggle
+   $('#show-radar-cone').change(function () {
+      entity_viewer.toggle_radar_cone($(this).is(':checked'));
    });
 
    var is_joined = false;
