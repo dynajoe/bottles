@@ -1,41 +1,50 @@
-var express = require('express');
-var app = express();
-var server = require('http').createServer(app);
-var io = require('socket.io').listen(server);
-var path = require('path');
-var cookie = require('cookie');
+const express = require('express');
+const app = express();
+const server = require('http').createServer(app);
+const { Server } = require('socket.io');
+const io = new Server(server);
+const path = require('path');
+const cookie = require('cookie');
+const bodyParser = require('body-parser');
+const cookieParser = require('cookie-parser');
+const session = require('express-session');
 
-io.set('log level', 2);
-var session_key = 'sid';
+const session_key = 'sid';
+const sessionMiddleware = session({
+  key: session_key,
+  secret: process.env.SESSION_SECRET || 'keyboard cat',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { secure: false }
+});
 
 module.exports.start = function (port, match_store) {
-  app.configure(function () {
-    app.set('port', port);
-    app.use(express.static(path.join(__dirname, 'public')));
-    app.set('views', path.join(__dirname, 'views'));
-    app.set('view engine', 'jade');
-    app.use(require('connect-assets')({
-      src: __dirname + '/assets'
-    }))
-    app.use(require('stylus').middleware(__dirname + '/public'));
-    app.use(express.bodyParser());
-    app.use(express.static('public'));
-    app.use(express.cookieParser());
-    app.use(express.bodyParser());
-    app.use(express.session({ key: session_key, secret: 'keyboard cat' }));
-    app.use(app.router);
-    app.use(express.logger('dev'));
-  });
+  // Express 4.x configuration
+  app.set('port', port);
+  app.set('views', path.join(__dirname, 'views'));
+  app.set('view engine', 'pug');
 
-  io.set('authorization', function (data, accept) {
-    if (data.headers.cookie) {
-      data.cookie = cookie.parse(data.headers.cookie);
-      data.session_id = data.cookie[session_key];
-      return accept(null, true);
+  // Middleware
+  app.use(express.static(path.join(__dirname, 'public')));
+  app.use(require('stylus').middleware(__dirname + '/public'));
+  app.use(bodyParser.json());
+  app.use(bodyParser.urlencoded({ extended: true }));
+  app.use(cookieParser());
+  app.use(sessionMiddleware);
+  app.use(express.static('public'));
+
+  // Socket.IO 4.x middleware for session handling
+  io.engine.use(sessionMiddleware);
+
+  io.use((socket, next) => {
+    const cookieHeader = socket.request.headers.cookie;
+    if (cookieHeader) {
+      socket.request.cookie = cookie.parse(cookieHeader);
+      socket.request.session_id = socket.request.cookie[session_key];
+      return next();
     }
-    
-    return accept('No cookie data', false);
-  }); 
+    next(new Error('No cookie data'));
+  });
 
   require('./controllers/home')(app, io, match_store);
 
